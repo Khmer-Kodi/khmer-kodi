@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><title>Neak Brachnh Leak Moukh - Full Movie</title></head><body>
+<!-- Captured 2026-10-03 from https://www.khmerkomsan.net/watch.php?vid=96bb31600 (player area and playlist script only; re-checked 2026-10-10).
+     Single "Full Movie" posts on Khmer Komsan and TheKomsan embed a YouTube iframe instead of a const videos=[...] list. -->
+<div class="player-wrap">
+<script type="text/javascript">
+options = {'player_container': '#player',
+            'player_mobile_on_width': '300',
+            'player_desktop_video_width': '70%',
+            'automatic_response': false}
+</script>
+<div id="player" style="width: 100%;"></div>
+<iframe width="100%" height="401" src="https://www.youtube.com/embed/rUsH_tjE7e8" title="Neak Brachnh Leak Moukh - Full Movie" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<script src="https://www.khmerkomsan.net/templates/V3-2025/js/kkplay_1.js" type="text/javascript"></script>
+</div>
+<iframe id="embedIframeNew" class="iframe-el-new hidden-new" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<script>
+  function getEmbedUrl(url) {
+    let embedUrl = url;
+    if (url.includes("youtube.com/watch?v=")) {
+      const videoId = new URL(url).searchParams.get("v");
+      embedUrl = `https://www.youtube.com/embed/${videoId}`;
+    }
+    return embedUrl;
+  }
+</script>
+</body></html>

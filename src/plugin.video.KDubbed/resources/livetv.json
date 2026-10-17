@@ -1,30 +1,10 @@
 {
- "updated": "2026-10-01",
+ "updated": "2026-10-17",
  "note": "Khmer Live TV channel list for plugin.video.KDubbed. Maintained by the weekly check. status ok = verified, untested = plain-http stream not testable from the check browser.",
  "channels": [
   {
    "name": "Apsara",
    "url": "https://es2-p1-netcdn.metfone.com.kh/netcdn-live-6/app/stream/playlist.m3u8",
-   "status": "ok"
-  },
-  {
-   "name": "Bayon",
-   "url": "https://live-evg2.tv360.metfone.com.kh/livebayontv/bayontvhd.stream/chunklist_w784583499.m3u8",
-   "status": "ok"
-  },
-  {
-   "name": "BTV News",
-   "url": "https://live-evg2.tv360.metfone.com.kh/livetest/bayontest.stream/chunklist_w481528737.m3u8",
-   "status": "ok"
-  },
-  {
-   "name": "CambodiaTV",
-   "url": "https://live.happywatch99.com/livehd1/302356ddce1d515a64045e9721c735aa.sdp/playlist.m3u8",
-   "status": "ok"
-  },
-  {
-   "name": "Dmusic",
-   "url": "https://cdn.happywatch99.com/mp4/2024/STPM/STPM_17.mp4/playlist.m3u8",
    "status": "ok"
   },
   {
@@ -110,11 +90,6 @@
   {
    "name": "MoITV",
    "url": "http://202.62.56.22:8080/hls/MOITV.m3u8",
-   "status": "untested"
-  },
-  {
-   "name": "MSJTV",
-   "url": "https://live-ali7.tv360.metfone.com.kh/live/myStream/playlist.m3u8",
    "status": "untested"
   },
   {

@@ -1,3 +1,8 @@
+1.8.29
+- Phumi2: titles list again (the site now builds its home page with JavaScript, so the add-on reads its search page instead)
+- Khmer Komsan / TheKomsan: single "Full Movie" posts that embed a YouTube or Google Drive player now play instead of showing "No Episodes Found"
+- Khmer Live TV: removed Bayon, BTV News, MSJTV, CambodiaTV and Dmusic (down two weeks in a row); 25 channels
+
 1.8.28
 - YouTube HD: picture no longer freezes with sound only. The YouTube add-on is switched from AV1/VP9 to H.264 video, which TV boxes decode in hardware (once; also "Fix: HD picture freezes" in the YouTube Channels list)
 

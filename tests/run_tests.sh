@@ -33,6 +33,8 @@ index_vip|https://phumikhmer.vip/|neterror
 index_sunday|https://www.sundaydrama.com/|neterror
 index_idrama|https://www.idramahd.com/|neterror
 index_phumik|https://www.phumikhmer1.club/|neterror
+index_phumik|https://www.phumikhmer1.club/|phumik_listing
+index_phumik|https://www.phumikhmer1.club/search?updated-max=2026-04-12T09:45:00%2B07:00&max-results=24&start=24&by-date=false|phumik_listing
 index_khmeravenue|https://www.khmeravenue.com/album/|neterror
 index_merlkon|https://www.khmerdrama.com/album/|neterror
 episode_craft4u|https://www.craft4u.top/myshow-01/|craft
@@ -62,6 +64,9 @@ menu_khmerkomsan||none
 index_khmerkomsan|https://www.khmerkomsan.net/category.php?cat=chinese-drama|kk_listing
 episode_khmerkomsan|https://www.khmerkomsan.net/watch.php?vid=58d0b382a|kk_eps
 index_khmerkomsan|https://www.khmerkomsan.net/|neterror
+episode_khmerkomsan|https://www.khmerkomsan.net/watch.php?vid=96bb31600|kk_youtube
+episode_thekomsan|https://www.thekomsan.com/2026/10/fong-sai-yuk.html|kk_youtube
+episode_thekomsan|https://www.thekomsan.com/2026/08/tevta-lbeng-li-ming-khmer-dubbed-full.html|tk_gdrive
 video_hosting|https://rumble.com/embed/v7d4mwk|urlmap
 video_hosting|https://tinyurl.com/8883scjb|urlmap
 menu_youtube|youtube|none

@@ -96,6 +96,28 @@ def parse_video_list(html):
     return []
 
 
+# Single-movie posts (Khmer Komsan, TheKomsan) embed a YouTube or Google Drive player
+# instead of a video list. Only iframe src attributes are read (JS templates are ignored).
+_EMBED_IFRAMES = (
+    (re.compile(r'<iframe\b[^>]*\bsrc=["\'](?:https?:)?//(?:www\.)?youtube(?:-nocookie)?\.com/embed/([\w-]{11})', re.I),
+     "https://www.youtube.com/watch?v={}"),
+    (re.compile(r'<iframe\b[^>]*\bsrc=["\'](?:https?:)?//drive\.google\.com/file/d/([\w-]{20,})/preview', re.I),
+     "https://drive.google.com/file/d/{}/preview"),
+)
+
+
+def parse_youtube_embeds(html):
+    """YouTube / Google Drive iframe embeds -> episode items (resolved via video_hosting)."""
+    out, seen = [], set()
+    for rx, fmt in _EMBED_IFRAMES:
+        for vid in rx.findall(html or ""):
+            url = fmt.format(vid)
+            if url not in seen:
+                seen.add(url)
+                out.append({"file": url, "title": ""})
+    return out
+
+
 # ── Link routing ─────────────────────────────────
 def route_for(vurl, referer=""):
     """Return (url, action) for one episode link."""
@@ -142,7 +164,7 @@ def show_episodes(tag, url, icon="", referer=""):
         xbmcgui.Dialog().ok(tag, "Failed to load this title. The site may be down.")
         xbmcplugin.endOfDirectory(PLUGIN_HANDLE)
         return
-    items = parse_video_list(html)
+    items = parse_video_list(html) or parse_youtube_embeds(html)
     if not items:
         xbmcgui.Dialog().ok("No Episodes Found", "No playable episodes were found on this page.")
     else:

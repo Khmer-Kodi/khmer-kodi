@@ -29,6 +29,10 @@ PLUGIN_HANDLE = int(sys.argv[1])
 
 ############## phumikhmer2 ****************** 
 def INDEX_PHUMIK(url):
+    # Since 2026-10 the home page's post grid is filled by JavaScript (empty in the HTML),
+    # so list the server-rendered /search page instead (same posts, newest first).
+    if url.rstrip("/") == PHUMIK.rstrip("/"):
+        url = f"{PHUMIK}search?max-results=24"
     _render_phumik_listing(url, label_suffix=None, include_pagination=True)
 
 def SINDEX_PHUMIK(url, end_directory=True):  # for search
