@@ -43,8 +43,10 @@ CHANNELS = [
     ("CTN TV", "UC7cyr5kbcN7jvG7No6lZ-wQ"),                 # youtube.com/@ctntvcambodia
 ]
 
+# SHOW (since 2026-10): episodic series on a channel's Playlists tab; browsed like a playlist (VL<id>).
 PLAYLIST_TYPES = {"LOCKUP_CONTENT_TYPE_PLAYLIST", "LOCKUP_CONTENT_TYPE_PODCAST",
-                  "LOCKUP_CONTENT_TYPE_ALBUM", "LOCKUP_CONTENT_TYPE_COURSE"}
+                  "LOCKUP_CONTENT_TYPE_ALBUM", "LOCKUP_CONTENT_TYPE_COURSE",
+                  "LOCKUP_CONTENT_TYPE_SHOW"}
 VIDEO_TYPES = {"LOCKUP_CONTENT_TYPE_VIDEO"}
 # A "next page" token only counts when it sits at the end of the item list itself
 # (not in the page header, filter chips or "show unavailable videos" panels).
@@ -99,7 +101,8 @@ def parse_items(data):
                  .get("title") or {}).get("content", "") or cid
         image = lv.get("contentImage") or {}
         sources = next((v for _, v in _walk(image, "sources") if v), [])
-        thumb = (sources[-1].get("url", "") if sources else "").split("?")[0]
+        # Keep the query: playlist (pl_c) and show (tvfilm_banner) thumbnails are signed (sqp/rs).
+        thumb = sources[-1].get("url", "") if sources else ""
         badge = next((v.get("text", "") for _, v in _walk(image, "thumbnailBadgeViewModel")), "")
         out.append({"id": cid, "type": lv.get("contentType", ""), "title": title.strip(),
                     "thumb": thumb, "badge": badge})

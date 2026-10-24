@@ -81,6 +81,116 @@
                },
                {
                 "lockupViewModel": {
+                 "contentImage": {
+                  "collectionThumbnailViewModel": {
+                   "primaryThumbnail": {
+                    "thumbnailViewModel": {
+                     "image": {
+                      "sources": [
+                       {
+                        "url": "https://i.ytimg.com/tvfilm_banner/PLa-onVUH99kY/16_9_.jpg?sqp=CK6q8NYG-oaymwEICKoDEPABSFqi85f_AwYI3Nzm1gY=&rs=AOn4CLBGc94e89AnSJmYd027iae-0bas6Q",
+                        "width": 426,
+                        "height": 240
+                       },
+                       {
+                        "url": "https://i.ytimg.com/tvfilm_banner/PLa-onVUH99kY/16_9_.jpg?sqp=CK6q8NYG-oaymwEICIAKENAFSFqi85f_AwYI3Nzm1gY=&rs=AOn4CLDQY7RV8DYnO69PsTMbDtmieaQsMA",
+                        "width": 1280,
+                        "height": 720
+                       }
+                      ]
+                     },
+                     "overlays": [
+                      {
+                       "thumbnailOverlayBadgeViewModel": {
+                        "thumbnailBadges": [
+                         {
+                          "thumbnailBadgeViewModel": {
+                           "icon": {
+                            "sources": [
+                             {
+                              "clientResource": {
+                               "imageName": "TV"
+                              }
+                             }
+                            ]
+                           },
+                           "text": "21 episodes",
+                           "badgeStyle": "THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT"
+                          }
+                         }
+                        ],
+                        "position": "THUMBNAIL_OVERLAY_BADGE_POSITION_BOTTOM_END"
+                       }
+                      },
+                      {
+                       "thumbnailHoverOverlayViewModel": {
+                        "icon": {
+                         "sources": [
+                          {
+                           "clientResource": {
+                            "imageName": "PLAY_ALL"
+                           }
+                          }
+                         ]
+                        },
+                        "text": {
+                         "content": "Play all"
+                        }
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 },
+                 "metadata": {
+                  "lockupMetadataViewModel": {
+                   "title": {
+                    "content": "🎥NEW PREMIERE! 🔥【 កាហ្វេវឹកវរក្បែរបេះដូង - Coffee Cat Mama】[ENG SUB] TVB Cambodia Drama💥🍵"
+                   },
+                   "metadata": {
+                    "contentMetadataViewModel": {
+                     "metadataRows": [
+                      {
+                       "metadataParts": [
+                        {
+                         "text": {
+                          "content": "View full playlist",
+                          "commandRuns": [
+                           {
+                            "startIndex": 0,
+                            "length": 18,
+                            "onTap": {
+                             "innertubeCommand": {
+                              "commandMetadata": {
+                               "webCommandMetadata": {
+                                "url": "/playlist?list=PLa-onVUH99kY",
+                                "webPageType": "WEB_PAGE_TYPE_PLAYLIST",
+                                "apiUrl": "/youtubei/v1/browse"
+                               }
+                              },
+                              "browseEndpoint": {
+                               "browseId": "VLPLa-onVUH99kY"
+                              }
+                             }
+                            }
+                           }
+                          ]
+                         }
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   }
+                  }
+                 },
+                 "contentId": "PLa-onVUH99kY",
+                 "contentType": "LOCKUP_CONTENT_TYPE_SHOW"
+                }
+               },
+               {
+                "lockupViewModel": {
                  "contentId": "RDCLAK5uy_mixexample",
                  "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
                  "contentImage": {
