@@ -1,11 +1,17 @@
 {
- "updated": "2026-10-24",
+ "updated": "2026-11-21",
  "note": "Khmer Live TV channel list for plugin.video.KDubbed. Maintained by the weekly check. status ok = verified, untested = plain-http stream not testable from the check browser.",
  "channels": [
   {
    "name": "Apsara",
    "url": "https://es2-p1-netcdn.metfone.com.kh/netcdn-live-6/app/stream/playlist.m3u8",
    "status": "ok"
+  },
+  {
+   "name": "Bayon",
+   "url": "https://live-evg2.tv360.metfone.com.kh/livebayontv/bayontvhd.stream/chunklist_w784583499.m3u8",
+   "status": "ok",
+   "note": "down 2026-10-03 to 10-24, working again 2026-11-07 and 2026-11-21"
   },
   {
    "name": "KhmerTV",

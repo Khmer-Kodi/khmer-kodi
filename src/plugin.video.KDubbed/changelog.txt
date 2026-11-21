@@ -1,7 +1,7 @@
 1.8.29
 - Phumi2: titles list again (the site now builds its home page with JavaScript, so the add-on reads its search page instead)
 - Khmer Komsan / TheKomsan: single "Full Movie" posts that embed a YouTube or Google Drive player now play instead of showing "No Episodes Found"
-- Khmer Live TV: removed Bayon, BTV News, MSJTV, CambodiaTV and Dmusic (down two weeks in a row); 25 channels
+- Khmer Live TV: removed BTV News, MSJTV, CambodiaTV and Dmusic (down for weeks); 26 channels
 - YouTube Channels: TVB's newest series (shown by YouTube as "shows", e.g. Coffee Cat Mama) are listed again with the playlists; playlist pictures show again
 
 1.8.28
