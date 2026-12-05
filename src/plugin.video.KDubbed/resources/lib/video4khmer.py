@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from resources.lib.handlers_khmer import OpenURL as OpenURL_KH
 from resources.lib.handlers_blogid import ADDON_ID
 from resources.lib.fonttext import clean_label
+from resources.lib import sitekit as kit
 
 # ── Site constants ──────────────────────────────
 VIDEO4KHMER = "https://video4khmer.cam/"
@@ -96,10 +97,24 @@ def _render_listing(url, label_suffix="", include_pagination=True, end_directory
 
 
 ############## EPISODES ##############
+def _parse_episodes_const(html):
+    """Layout since 2026-12: const episodes = [{title: '...', url: '...mp4'}, ...];"""
+    m = re.search(r"(?:const|var|let)\s+episodes\s*=\s*(\[[\s\S]*?\])\s*;", html)
+    if not m:
+        return []
+    out = []
+    for it in kit._load_array(m.group(1)) or []:
+        if isinstance(it, dict):
+            f = (it.get("url") or it.get("file") or "").strip()
+            if f:
+                out.append({"file": f, "title": str(it.get("title") or "")})
+    return out
+
+
 def _parse_player_list(html):
     m = re.search(r"options\.player_list\s*=\s*(\[[\s\S]*?\])\s*;", html)
     if not m:
-        return []
+        return _parse_episodes_const(html)
     raw = m.group(1)
     try:
         items = ast.literal_eval(raw.replace("null", "None"))

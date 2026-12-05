@@ -45,6 +45,7 @@ menu_video4u||none
 index_video4u|https://video4khmer.cam/?Category=Khmer-Drama&Menu=27&Khmer-Drama|v4listing
 episode_video4khmer|https://video4khmer.cam/?Category=Movie&id=898|v4eps
 episode_video4khmer|https://video4khmer.cam/?Category=Movie&id=5482|v4single
+episode_video4khmer|https://video4khmer.cam/?Category=Movie&id=5573|v4const
 index_ckch7|x|none
 menu_khmeravenue_net||none
 index_khmeravenue_net|https://www.khmeravenue.net/|kan_listing
@@ -93,6 +94,9 @@ yt_videos|UCAbHU5C61UNjwPV8MF5b2Bg|yt
 yt_videos|cont:VIDEOS_PAGE2_TOKEN|yt
 yt_videos|UCAbHU5C61UNjwPV8MF5b2Bg|neterror
 CASES
+# video4khmer.cam episode list as `const episodes=[{title, url}]` (2026-12): all 12 episodes must be listed, played directly
+r=$(VERBOSE=1 python3 tests/run.py "$D" episode_video4khmer "https://video4khmer.cam/?Category=Movie&id=5573" v4const 2>&1 | tr '\n' ' ')
+if [[ $r == *"items=12 "* ]] && [[ $r == *"Unrivaled-12E.mp4"* ]] && [[ $r == *"play_direct"* ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4const episodes: ${r: -300}"; fi
 yt=$(python3 tests/check_youtube.py 2>&1); echo "$yt" | grep '^FAIL'; if echo "$yt" | grep -q 'YT_FAIL=0'; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL check_youtube.py"; fi
 echo "PASS=$pass FAIL=$fail"
 [ "$fail" -eq 0 ]

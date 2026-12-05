@@ -1,0 +1,31 @@
+<html><body>
+<h1 id="seriesTitle"><i class="fa-solid fa-address-book"></i> Lbech Bopha Banchoab Sangkream [12End] <span style="color:#ed3535">🔥</span></h1>
+<!-- Real page excerpt: video4khmer.cam/?Category=Movie&id=5573, captured 2026-12-05 (episode list moved from options.player_list to const episodes) -->
+<script>
+const episodes = [{
+    title: 'Lbech Bopha Banchoab Sangkream, 01',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-01.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 02',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-02.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 03',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-03.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 04',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-04.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 05',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-05.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 06',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-06.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 07',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-07.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 08',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-08.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 09',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-09.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 10',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-10.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 11',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-11.mp4'},{
+    title: 'Lbech Bopha Banchoab Sangkream, 12E',url: 'https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-12E.mp4'},];const video = document.getElementById('video');
+const stage = document.getElementById('videoStage');
+const grid = document.getElementById('episodeGrid');
+let current = 0;
+let mpegPlayer = null;
+let selectedQuality = 'auto';
+
+function getEpisodeSource(episode){
+  const quality = selectedQuality === 'auto' ? getAutoQuality() : Number(selectedQuality);
+  const variants = episode.qualityUrls || {};
+  const url = variants[String(quality)] || episode.url;
+  return {url, quality, exact: Boolean(variants[String(quality)])};
+}
+</script>
+</body></html>

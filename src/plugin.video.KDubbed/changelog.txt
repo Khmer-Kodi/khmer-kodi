@@ -1,3 +1,6 @@
+1.8.30
+- Video4Khmer: episodes list again (the site moved its episode list to a new format on 2026-12-05, which showed "No Episodes Found")
+
 1.8.29
 - Phumi2: titles list again (the site now builds its home page with JavaScript, so the add-on reads its search page instead)
 - Khmer Komsan / TheKomsan: single "Full Movie" posts that embed a YouTube or Google Drive player now play instead of showing "No Episodes Found"
