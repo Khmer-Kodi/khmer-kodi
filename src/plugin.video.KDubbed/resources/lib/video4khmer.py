@@ -97,6 +97,17 @@ def _render_listing(url, label_suffix="", include_pagination=True, end_directory
 
 
 ############## EPISODES ##############
+# Host whose files only play through video4khmer.cam's own signed links (since 2026-12-13).
+SIGNED_HOST = "video.phumikhmer2.com/"
+
+
+def SIGNED_ONLY():
+    """Played item on SIGNED_HOST: explain instead of failing playback."""
+    xbmcgui.Dialog().ok("Video4Khmer",
+                        "Video4Khmer now only plays its videos on its own website (video4khmer.cam).\n"
+                        "They can't be played in Kodi.")
+    xbmcplugin.setResolvedUrl(PLUGIN_HANDLE, False, xbmcgui.ListItem())
+
 def _parse_episodes_const(html):
     """Layout since 2026-12: const episodes = [{title: '...', url: '...mp4'}, ...];"""
     m = re.search(r"(?:const|var|let)\s+episodes\s*=\s*(\[[\s\S]*?\])\s*;", html)
@@ -143,7 +154,9 @@ def EPISODE_VIDEO4KHMER(url, icon=""):
     for i, it in enumerate(items, 1):
         vurl = html_unescape(it["file"].strip())
         title = html_unescape((it.get("title") or "").strip())
-        ep = re.search(r"\b(?:Ep(?:isode)?|Part)\.?\s*(\d+)", title, re.I)
+        ep = (re.search(r"\b(?:Ep(?:isode)?|Part)\.?\s*(\d+)", title, re.I)
+              # 2026-12 titles: "<Series>, 05" / "<Series>, 12E" (the site's list can skip numbers)
+              or re.search(r",\s*(\d{1,4})\s*E?\s*$", title, re.I))
         if len(items) == 1:
             label = title or "Play"
         else:
@@ -156,6 +169,9 @@ def EPISODE_VIDEO4KHMER(url, icon=""):
             # Files on the uploader's UGREEN NAS; only reachable while that device is online.
             vurl = f"{vurl}|Referer={VIDEO4KHMER}"  # Play_VIDEO adds the User-Agent
             mode = "play_direct"
+        elif SIGNED_HOST in vurl:
+            # Since 2026-12-13 this host answers 403 unless the site's own player signs the link.
+            mode = "v4_signed"
         elif re.search(r"\.(mp4|m3u8)(\?|$)", vurl):
             mode = "play_direct"
         else:

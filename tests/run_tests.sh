@@ -46,6 +46,7 @@ index_video4u|https://video4khmer.cam/?Category=Khmer-Drama&Menu=27&Khmer-Drama|
 episode_video4khmer|https://video4khmer.cam/?Category=Movie&id=898|v4eps
 episode_video4khmer|https://video4khmer.cam/?Category=Movie&id=5482|v4single
 episode_video4khmer|https://video4khmer.cam/?Category=Movie&id=5573|v4const
+episode_video4khmer|https://video4khmer.cam/?Category=Movie&id=5600|v4json
 index_ckch7|x|none
 menu_khmeravenue_net||none
 index_khmeravenue_net|https://www.khmeravenue.net/|kan_listing
@@ -94,9 +95,15 @@ yt_videos|UCAbHU5C61UNjwPV8MF5b2Bg|yt
 yt_videos|cont:VIDEOS_PAGE2_TOKEN|yt
 yt_videos|UCAbHU5C61UNjwPV8MF5b2Bg|neterror
 CASES
-# video4khmer.cam episode list as `const episodes=[{title, url}]` (2026-12): all 12 episodes must be listed, played directly
+# video4khmer.cam episode list as `const episodes=[{title, url}]` (2026-12): all 12 episodes must be listed; video.phumikhmer2.com needs the site's signed links since 12-13, so they go to v4_signed
 r=$(VERBOSE=1 python3 tests/run.py "$D" episode_video4khmer "https://video4khmer.cam/?Category=Movie&id=5573" v4const 2>&1 | tr '\n' ' ')
-if [[ $r == *"items=12 "* ]] && [[ $r == *"Unrivaled-12E.mp4"* ]] && [[ $r == *"play_direct"* ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4const episodes: ${r: -300}"; fi
+if [[ $r == *"items=12 "* ]] && [[ $r == *"Episode 12 | v4_signed | https://video.phumikhmer2.com/videos/HD1/Chinese/Unrivaled-Countenance-End/Unrivaled-12E.mp4"* ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4const episodes: ${r: -300}"; fi
+# const episodes as strict JSON with escaped slashes (2026-12-13); the site skips numbers, so labels must follow the title's number
+r=$(VERBOSE=1 python3 tests/run.py "$D" episode_video4khmer "https://video4khmer.cam/?Category=Movie&id=5600" v4json 2>&1 | tr '\n' ' ')
+if [[ $r == *"items=5 "* ]] && [[ $r == *"Episode 05 | v4_signed | https://video.phumikhmer2.com/videos/HD1/Korean/Mother%E2%80%99s-Garden/Mother-05.mp4"* ]] && [[ $r == *"Episode 40 | v4_signed"* ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4json episodes: ${r: -300}"; fi
+# v4_signed: explains that Video4Khmer only plays on its own site, and resolves as failed (no playback attempt)
+r=$(python3 tests/run.py "$D" v4_signed "https://video.phumikhmer2.com/videos/HD1/Korean/x/Mother-05.mp4" none 2>&1 | tail -1)
+if [[ $r == OK* ]] && [[ $r == *"only plays its videos on its own website"* ]] && [[ $r == *"resolved=['']"* ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4_signed: $r"; fi
 yt=$(python3 tests/check_youtube.py 2>&1); echo "$yt" | grep '^FAIL'; if echo "$yt" | grep -q 'YT_FAIL=0'; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL check_youtube.py"; fi
 echo "PASS=$pass FAIL=$fail"
 [ "$fail" -eq 0 ]

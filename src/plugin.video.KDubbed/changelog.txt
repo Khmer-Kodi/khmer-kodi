@@ -1,5 +1,7 @@
 1.8.30
 - Video4Khmer: episodes list again (the site moved its episode list to a new format on 2026-12-05, which showed "No Episodes Found")
+- Video4Khmer: since 2026-12-13 the site only plays its videos on its own website (signed links). Picking one of those episodes now says so instead of failing
+- Video4Khmer: episode labels use the number from the site (some titles skip episodes)
 
 1.8.29
 - Phumi2: titles list again (the site now builds its home page with JavaScript, so the add-on reads its search page instead)

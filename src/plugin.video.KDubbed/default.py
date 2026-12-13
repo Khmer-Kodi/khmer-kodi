@@ -396,6 +396,7 @@ ROUTES = {
     "menu_video4u":        lambda: video4khmer.MENU_VIDEO4U(),
     "index_video4u":       lambda: video4khmer.INDEX_VIDEO4U(url),
     "episode_video4khmer": lambda: video4khmer.EPISODE_VIDEO4KHMER(url, icon),
+    "v4_signed":           lambda: video4khmer.SIGNED_ONLY(),
 
     # ── More sites (1.8.16) ───────────────────────────
     "menu_khmeravenue_net":    lambda: khmeravenue_net.MENU(),

@@ -20,6 +20,7 @@ PAGES = {
  "v4eps":open(os.path.join(HERE,"fixtures_v4","episodes.html")).read(),
  "v4single":open(os.path.join(HERE,"fixtures_v4","single.html")).read(),
  "v4const":open(os.path.join(HERE,"fixtures_v4","episodes_const.html")).read(),
+ "v4json":open(os.path.join(HERE,"fixtures_v4","episodes_json.html")).read(),
  "craft":'<a href="https://www.craft4u.top/myshow-01/">1</a><a href="https://www.craft4u.top/myshow-03/">3</a>',
  "playerlist":'<html><script>options.player_list = [{"file":"https://x.com/a.mp4","title":"Episode 2"},{"file":"https://ok.ru/video/1","title":"Episode 1"}];</script></html>',
  "constvideos":"<html><script>const videos = [{file:'https://www.ckh7.com/v1.mp4', title:'Ep 1'},];</script></html>",
