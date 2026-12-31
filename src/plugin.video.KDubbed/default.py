@@ -111,7 +111,7 @@ def HOME():
     # ── Structured site definitions ─────────────────────────────
     sites = [
         {
-            "title": "Vip • Sunday • Phumi2 • iDrama • KhmerAve • Merlkon • Video4Khmer",
+            "title": "Vip • Sunday • Phumi2 • iDrama • KhmerAve • Merlkon",
             "categories": [
                 ("VIP", f"{VIP}", ICON_VIP, "index_vip"),            
                 ("Sunday", f"{SUNDAY}", ICON_SUNDAY, "index_sunday"),
@@ -119,7 +119,8 @@ def HOME():
                 ("iDrama", f"{IDRAMA}", ICON_IDRAMA, "index_idrama"),                
                 ("KhmerAve", f"{KHMERAVENUE}album/", ICON_KHMERAVE, "index_khmeravenue"),
                 ("Merlkon", f"{MERLKON}album/", ICON_MERLKON, "index_merlkon"),
-                ("Video4Khmer", video4khmer.VIDEO4KHMER, video4khmer.ICON_VIDEO4U, "menu_video4u")
+                # Video4Khmer hidden since 1.8.31: the site became paid-membership only (2026-12-31).
+                # Its module and routes stay, so it can be put back here and in search if that changes.
             ]
         },
         {
@@ -210,10 +211,7 @@ def SEARCH():
             f'{vip.VIP}?s={quote_plus(q)}',
             end_directory=False
         )),
-        ("VIDEO4KHMER", video4khmer.ICON_VIDEO4U, lambda q: video4khmer.SEARCH_VIDEO4U(
-            q,
-            end_directory=False
-        )),
+        # VIDEO4KHMER hidden since 1.8.31 (paid membership only).
         ("KHMERAVENUE.NET", khmeravenue_net.ICON, lambda q: khmeravenue_net.SEARCH(q, end_directory=False)),
         ("THEKOMSAN", thekomsan.ICON, lambda q: thekomsan.SEARCH(q, end_directory=False)),
         ("MOVIE-KHMER", movie_khmer.ICON, lambda q: movie_khmer.SEARCH(q, end_directory=False)),

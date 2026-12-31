@@ -1,3 +1,6 @@
+1.8.31
+- Video4Khmer removed from the menu and search: the site now only lists and plays its dramas for paying members on its own website
+
 1.8.30
 - Video4Khmer: episodes list again (the site moved its episode list to a new format on 2026-12-05, which showed "No Episodes Found")
 - Video4Khmer: since 2026-12-13 the site only plays its videos on its own website (signed links). Picking one of those episodes now says so instead of failing

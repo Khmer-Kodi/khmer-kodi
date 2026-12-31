@@ -104,6 +104,11 @@ if [[ $r == *"items=5 "* ]] && [[ $r == *"Episode 05 | v4_signed | https://video
 # v4_signed: explains that Video4Khmer only plays on its own site, and resolves as failed (no playback attempt)
 r=$(python3 tests/run.py "$D" v4_signed "https://video.phumikhmer2.com/videos/HD1/Korean/x/Mother-05.mp4" none 2>&1 | tail -1)
 if [[ $r == OK* ]] && [[ $r == *"only plays its videos on its own website"* ]] && [[ $r == *"resolved=['']"* ]]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4_signed: $r"; fi
+# Video4Khmer is hidden since 1.8.31 (paid membership only): not in the main menu, and search doesn't query it
+r=$(VERBOSE=1 python3 tests/run.py "$D" "" "" none 2>&1)
+if [[ $r == OK* || $r == *$'\nOK'* ]] && ! grep -qi "video4" <<<"$r"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4 hidden (menu)"; fi
+r=$(VERBOSE=1 python3 tests/run.py "$D" search "" v4listing 2>&1)
+if grep -q "KHMER KOMSAN" <<<"$r" && ! grep -q -- "----- VIDEO4KHMER -----" <<<"$r"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL v4 hidden (search)"; fi
 yt=$(python3 tests/check_youtube.py 2>&1); echo "$yt" | grep '^FAIL'; if echo "$yt" | grep -q 'YT_FAIL=0'; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL check_youtube.py"; fi
 echo "PASS=$pass FAIL=$fail"
 [ "$fail" -eq 0 ]
